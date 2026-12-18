@@ -1,0 +1,19 @@
+.human{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.animal{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+
+}
+.homepage{
+    display: flex;
+    flex-direction: column;
+   
+    justify-content: center;
+    
+}
