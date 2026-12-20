@@ -3,6 +3,7 @@ import "./homepage.css"
 import Selector from '../effects/selector';
 import Tunnel from '../effects/tunnel';
 import Cataract from '../effects/Cataract';
+import Macular from '../effects/Macular';
 
 function Homepage() {
 
@@ -10,6 +11,8 @@ function Homepage() {
   const[effect,setEffect]=useState("none");
   const[showtnl,setShowtnl]=useState(false);
   const[showblr,setShowblr]=useState(false);
+  const[showmcl,setShowmcl]=useState(false);
+
   const canvasRef=useRef(null);
   return (
     <div className='homepage'>
@@ -46,6 +49,9 @@ function Homepage() {
 
         <button onClick={()=>setShowblr(true)}>show blr</button>
         {showblr&&<Cataract image={image}/>}
+
+         <button onClick={()=>setShowmcl(true)}>macular</button>
+        {showmcl&&<Macular image={image}/>}
 
 
         <canvas ref={canvasRef}></canvas>

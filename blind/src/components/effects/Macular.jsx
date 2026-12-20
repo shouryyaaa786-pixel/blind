@@ -7,7 +7,7 @@ const Macular = ({image}) => {
         const canvas=canRef.current;
         const ctx=canvas.getContext("2d");
 
-        const img=new image();
+        const img=new Image();
         img.src=image;
 
 
@@ -17,15 +17,30 @@ const Macular = ({image}) => {
 
             ctx.drawImage(img,0,0);
 
-            
+
+            const gradient=ctx.createRadialGradient(canvas.width/2,canvas.height/2,50,canvas.width/2,canvas.height/2,canvas.width/2)
+            ;
+
+           gradient.addColorStop(0.3,"black");
+           gradient.addColorStop(1,"transparent");
+
+           ctx.fillStyle=gradient;
+           ctx.fillRect(0,0,canvas.width,canvas.height);
+
+
+
+
+
         }
 
         
 
         
     }
+
+    useEffect(()=>{if(image)draw();},[image]);
   return (
-    <div>Macular</div>
+   <div> <canvas ref={canRef}></canvas> </div>
   )
 }
 
