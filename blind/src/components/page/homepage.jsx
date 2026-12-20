@@ -5,7 +5,8 @@ import Tunnel from '../effects/tunnel';
 import Cataract from '../effects/Cataract';
 import Macular from '../effects/Macular';
 import Tritanopia from '../effects/colourblind/Tritanopia';
-
+import Protanopia from '../effects/colourblind/Protanopia';
+import Deuteranopia from '../effects/colourblind/Deuteranopia';
 function Homepage() {
 
   const[image,setImage]=useState(null);
@@ -14,6 +15,8 @@ function Homepage() {
   const[showblr,setShowblr]=useState(false);
   const[showmcl,setShowmcl]=useState(false);
   const[showTri,setShowTri]=useState(false);
+  const[showPro,setShowPro]=useState(false);
+  const[showDeu,setShowDeu]=useState(false);
 
   const canvasRef=useRef(null);
   return (
@@ -57,6 +60,10 @@ function Homepage() {
 
          <button onClick={()=>setShowTri(true)}>Trianopia</button>
         {showTri&&<Tritanopia image={image}/>}
+        <button onClick={()=>setShowPro(true)}>Protanopia</button>
+        {showPro&&<Protanopia image={image}/>}
+        <button onClick={()=>setShowDeu(true)}>Deuteranopia</button>
+        {showDeu&&<Deuteranopia image={image}/>}
 
 
         <canvas ref={canvasRef}></canvas>
