@@ -2,12 +2,14 @@ import React, { useState,useRef } from 'react'
 import "./homepage.css"
 import Selector from '../effects/selector';
 import Tunnel from '../effects/tunnel';
+import Cataract from '../effects/Cataract';
 
 function Homepage() {
 
   const[image,setImage]=useState(null);
   const[effect,setEffect]=useState("none");
   const[showtnl,setShowtnl]=useState(false);
+  const[showblr,setShowblr]=useState(false);
   const canvasRef=useRef(null);
   return (
     <div className='homepage'>
@@ -39,8 +41,11 @@ function Homepage() {
 
         {image&&<img src={image} style={{filter:effect}}/>}
 
-        <button onClick={()=>setShowtnl(true)}>show</button>
+        <button onClick={()=>setShowtnl(true)}>show tnl</button>
         {showtnl&&<Tunnel image={image}/>}
+
+        <button onClick={()=>setShowblr(true)}>show blr</button>
+        {showblr&&<Cataract image={image}/>}
 
 
         <canvas ref={canvasRef}></canvas>
