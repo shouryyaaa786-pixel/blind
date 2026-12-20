@@ -22,6 +22,7 @@ const Macular = ({image}) => {
             ;
 
            gradient.addColorStop(0.3,"black");
+           gradient.addColorStop(0.6, "rgba(0,0,0,0.6)");
            gradient.addColorStop(1,"transparent");
 
            ctx.fillStyle=gradient;

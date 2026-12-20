@@ -4,6 +4,7 @@ import Selector from '../effects/selector';
 import Tunnel from '../effects/tunnel';
 import Cataract from '../effects/Cataract';
 import Macular from '../effects/Macular';
+import Tritanopia from '../effects/colourblind/Tritanopia';
 
 function Homepage() {
 
@@ -12,6 +13,7 @@ function Homepage() {
   const[showtnl,setShowtnl]=useState(false);
   const[showblr,setShowblr]=useState(false);
   const[showmcl,setShowmcl]=useState(false);
+  const[showTri,setShowTri]=useState(false);
 
   const canvasRef=useRef(null);
   return (
@@ -52,6 +54,9 @@ function Homepage() {
 
          <button onClick={()=>setShowmcl(true)}>macular</button>
         {showmcl&&<Macular image={image}/>}
+
+         <button onClick={()=>setShowTri(true)}>Trianopia</button>
+        {showTri&&<Tritanopia image={image}/>}
 
 
         <canvas ref={canvasRef}></canvas>
