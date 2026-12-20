@@ -7,6 +7,7 @@ import Macular from '../effects/Macular';
 import Tritanopia from '../effects/colourblind/Tritanopia';
 import Protanopia from '../effects/colourblind/Protanopia';
 import Deuteranopia from '../effects/colourblind/Deuteranopia';
+import Completeblind from '../effects/completeblind';
 function Homepage() {
 
   const[image,setImage]=useState(null);
@@ -17,6 +18,7 @@ function Homepage() {
   const[showTri,setShowTri]=useState(false);
   const[showPro,setShowPro]=useState(false);
   const[showDeu,setShowDeu]=useState(false);
+  const[makeblind,setMakeBlind]=useState(false);
 
   const canvasRef=useRef(null);
   return (
@@ -64,6 +66,9 @@ function Homepage() {
         {showPro&&<Protanopia image={image}/>}
         <button onClick={()=>setShowDeu(true)}>Deuteranopia</button>
         {showDeu&&<Deuteranopia image={image}/>}
+
+        <button onClick={()=>setMakeBlind(true)}>Full blind</button>
+        {makeblind&&<Completeblind image={image}/>}
 
 
         <canvas ref={canvasRef}></canvas>
