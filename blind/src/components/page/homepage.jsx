@@ -1,9 +1,14 @@
-import React, { useState } from 'react'
+import React, { useState,useRef } from 'react'
 import "./homepage.css"
+import Selector from '../effects/selector';
+import Tunnel from '../effects/tunnel';
+
 function Homepage() {
 
   const[image,setImage]=useState(null);
   const[effect,setEffect]=useState("none");
+  const[showtnl,setShowtnl]=useState(false);
+  const canvasRef=useRef(null);
   return (
     <div className='homepage'>
         <h2>Human vision</h2>
@@ -33,6 +38,18 @@ function Homepage() {
         <input type="file" accept="image/*" onChange={(e)=>setImage(URL.createObjectURL(e.target.files[0]))}></input>
 
         {image&&<img src={image} style={{filter:effect}}/>}
+
+        <button onClick={()=>setShowtnl(true)}>show</button>
+        {showtnl&&<Tunnel image={image}/>}
+
+
+        <canvas ref={canvasRef}></canvas>
+
+        <Selector setEffect={setEffect}/>
+        
+
+
+
     </div>
   )
 }
